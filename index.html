@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLGarage | Diagnostic Automobile Mobile</title>
+  <meta name="description" content="Service de diagnostic automobile mobile. Scan OBDII, test de batterie, survoltage et conseils professionnels. Mobile automotive diagnostic service.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --background: #ffffff;
+      --foreground: #1a1a2e;
+      --card: #fafafa;
+      --card-foreground: #1a1a2e;
+      --primary: #1e3a5f;
+      --primary-foreground: #ffffff;
+      --secondary: #f0f0f5;
+      --secondary-foreground: #1a1a2e;
+      --muted: #e8e8f0;
+      --muted-foreground: #6b6b80;
+      --border: #d8d8e5;
+      --input: #e5e5f0;
+      --radius: 0.5rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-box {
+      width: 2.5rem;
+      height: 2.5rem;
+      background-color: var(--primary);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box span {
+      color: var(--primary-foreground);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .logo-text span {
+      color: var(--primary);
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .nav a {
+      color: var(--muted-foreground);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-toggle {
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--secondary);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .lang-toggle:hover {
+      background-color: var(--muted);
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+      padding: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav {
+        display: none !important;
+      }
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(30, 58, 95, 0.05) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 4rem 4rem;
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 110%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 110%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5rem 1rem;
+      text-align: center;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      background-color: rgba(30, 58, 95, 0.1);
+      border: 1px solid rgba(30, 58, 95, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .hero-tagline svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--primary);
+    }
+
+    .hero-tagline span {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
+    }
+
+    .hero-title-highlight {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--muted-foreground);
+      max-width: 40rem;
+      margin: 0 auto 2.5rem;
+      text-wrap: pretty;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-ctas {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover {
+      background-color: rgba(30, 58, 95, 0.9);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--secondary);
+    }
+
+    .btn svg {
+      margin-left: 0.5rem;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .hero-features {
+      margin-top: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-features {
+        gap: 3rem;
+      }
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-feature-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.5rem;
+      background-color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-feature-icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--primary);
+    }
+
+    .hero-feature-text {
+      text-align: left;
+    }
+
+    .hero-feature-title {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .hero-feature-desc {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8rem;
+      background: linear-gradient(to top, var(--background), transparent);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .services-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--background), rgba(232, 232, 240, 0.3), var(--background));
+    }
+
+    .section-container {
+      position: relative;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-wrap: balance;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--muted-foreground);
+      max-width: 40rem;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(30, 58, 95, 0.5);
+    }
+
+    .service-card-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .service-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.75rem;
+      background-color: rgba(30, 58, 95, 0.1);
+      border: 1px solid rgba(30, 58, 95, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      background-color: rgba(30, 58, 95, 0.2);
+    }
+
+    .service-icon svg {
+      width: 1.75rem;
+      height: 1.75rem;
+      color: var(--primary);
+    }
+
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-description {
+      color: var(--muted-foreground);
+      line-height: 1.7;
+    }
+
+    .service-price {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background-color: rgba(30, 58, 95, 0.08);
+      border-radius: 0.375rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 6rem 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .contact-card-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      background-color: rgba(30, 58, 95, 0.1);
+      border: 1px solid rgba(30, 58, 95, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--primary);
+    }
+
+    .contact-label {
+      font-weight: 500;
+      color: var(--foreground);
+    }
+
+    .contact-value {
+      color: var(--muted-foreground);
+    }
+
+    .contact-form-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--input);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 8rem;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .success-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      background-color: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .success-icon svg {
+      width: 2rem;
+      height: 2rem;
+      color: #22c55e;
+    }
+
+    .success-text {
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        align-items: flex-start;
+      }
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+
+    .footer-copyright {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#home" class="logo">
+        <div class="logo-box"><span>LL</span></div>
+        <span class="logo-text">LL<span>Garage</span></span>
+      </a>
+
+      <nav class="nav">
+        <a href="#home" data-i18n="nav.home">Accueil</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="langToggle">EN</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" data-i18n="nav.home">Accueil</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-tagline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8c-.1.2-.1.4-.1.6v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        <span data-i18n="hero.tagline">Diagnostic Mobile</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-i18n="hero.title">Votre Mécanicien</span>
+        <br>
+        <span class="hero-title-highlight" data-i18n="hero.titleHighlight">Se Déplace</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        Service de diagnostic automobile mobile. Nous venons à vous pour scanner, tester et conseiller sur l'état de votre véhicule.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">
+          <span data-i18n="hero.cta">Contactez-nous</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#services" class="btn btn-outline" data-i18n="hero.ctaSecondary">Nos Services</a>
+      </div>
+
+      <div class="hero-features">
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8c-.1.2-.1.4-.1.6v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <div class="hero-feature-text">
+            <p class="hero-feature-title" data-i18n="features.mobile">Service Mobile</p>
+            <p class="hero-feature-desc" data-i18n="features.mobileDesc">On se déplace chez vous</p>
+          </div>
+        </div>
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="hero-feature-text">
+            <p class="hero-feature-title" data-i18n="features.fast">Rapide</p>
+            <p class="hero-feature-desc" data-i18n="features.fastDesc">Diagnostic en 30 minutes</p>
+          </div>
+        </div>
+        <div class="hero-feature">
+          <div class="hero-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="hero-feature-text">
+            <p class="hero-feature-title" data-i18n="features.honest">Honnête</p>
+            <p class="hero-feature-desc" data-i18n="features.honestDesc">Conseils transparents</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-fade"></div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="services-bg"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="services.title">Nos Services</h2>
+        <p class="section-subtitle" data-i18n="services.subtitle">Des solutions complètes pour diagnostiquer et maintenir votre véhicule</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-content">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <div>
+              <h3 class="service-title" data-i18n="services.diagnostic.title">Diagnostic OBDII</h3>
+              <p class="service-description" data-i18n="services.diagnostic.description">Scan complet de votre véhicule avec notre équipement professionnel. Lecture des codes d'erreur, données en temps réel et rapport détaillé de l'état de votre voiture.</p>
+              <p class="service-price" data-i18n="services.diagnostic.price">109,95$ + taxes (inclut le déplacement et diagnostic)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-content">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/><line x1="6" x2="6" y1="11" y2="13"/><line x1="10" x2="10" y1="11" y2="13"/></svg>
+            </div>
+            <div>
+              <h3 class="service-title" data-i18n="services.battery.title">Service Batterie</h3>
+              <p class="service-description" data-i18n="services.battery.description">Test de batterie complet, survoltage pour démarrage d'urgence et recharge. On vérifie également l'alternateur et le système de charge.</p>
+              <p class="service-price" data-i18n="services.battery.price">89,95$/heure pour travaux additionnels</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-content">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            </div>
+            <div>
+              <h3 class="service-title" data-i18n="services.advice.title">Conseils d'Expert</h3>
+              <p class="service-description" data-i18n="services.advice.description">Après chaque diagnostic, nous vous fournissons un avis professionnel sur les réparations nécessaires. Parfois, un test additionnel est recommandé pour confirmer le problème.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-content">
+            <div class="service-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="service-title" data-i18n="services.additional.title">Tests Additionnels</h3>
+              <p class="service-description" data-i18n="services.additional.description">Selon les résultats du diagnostic, nous pouvons effectuer des tests supplémentaires pour identifier précisément la source du problème.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact.title">Contactez-nous</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">Besoin d'un diagnostic? Remplissez le formulaire et nous vous contacterons rapidement.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-card-content">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <p class="contact-label" data-i18n="contact.emailLabel">Courriel</p>
+                <p class="contact-value">llgaragenet@gmail.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-content">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <div>
+                <p class="contact-label" data-i18n="contact.appointment">Rendez-vous</p>
+                <p class="contact-value" data-i18n="contact.appointmentValue">Pris en ligne uniquement</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-content">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="contact-label">Zone de service</p>
+                <p class="contact-value">Montréal et environs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contactForm" action="https://formspree.io/f/maqkneek" method="POST">
+            <input type="hidden" name="_subject" value="Nouveau message de LLGarage">
+            
+            <div class="form-group">
+              <label for="name" class="form-label" data-i18n="contact.name">Nom complet</label>
+              <input type="text" id="name" name="name" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label" data-i18n="contact.email">Courriel</label>
+              <input type="email" id="email" name="email" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label" data-i18n="contact.phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label" data-i18n="contact.message">Message</label>
+              <textarea id="message" name="message" required class="form-input form-textarea" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Décrivez votre problème ou votre demande..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              <span data-i18n="contact.submit">Envoyer</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <div class="logo-box" style="width: 2rem; height: 2rem;"><span style="font-size: 0.875rem;">LL</span></div>
+          <span class="logo-text" style="font-size: 1.125rem;">LL<span>Garage</span></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Service de diagnostic automobile mobile professionnel.</p>
+      </div>
+      <p class="footer-copyright">© <span id="currentYear"></span> LLGarage. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Translations
+    const translations = {
+      fr: {
+        nav: { home: "Accueil", services: "Services", contact: "Contact" },
+        hero: {
+          tagline: "Diagnostic Mobile",
+          title: "Votre Mécanicien",
+          titleHighlight: "Se Déplace",
+          subtitle: "Service de diagnostic automobile mobile. Nous venons à vous pour scanner, tester et conseiller sur l'état de votre véhicule.",
+          cta: "Contactez-nous",
+          ctaSecondary: "Nos Services"
+        },
+        services: {
+          title: "Nos Services",
+          subtitle: "Des solutions complètes pour diagnostiquer et maintenir votre véhicule",
+          diagnostic: { title: "Diagnostic OBDII", description: "Scan complet de votre véhicule avec notre équipement professionnel. Lecture des codes d'erreur, données en temps réel et rapport détaillé de l'état de votre voiture.", price: "109,95$ + taxes (inclut le déplacement et diagnostic)" },
+          battery: { title: "Service Batterie", description: "Test de batterie complet, survoltage pour démarrage d'urgence et recharge. On vérifie également l'alternateur et le système de charge.", price: "89,95$/heure pour travaux additionnels" },
+          advice: { title: "Conseils d'Expert", description: "Après chaque diagnostic, nous vous fournissons un avis professionnel sur les réparations nécessaires. Parfois, un test additionnel est recommandé pour confirmer le problème." },
+          additional: { title: "Tests Additionnels", description: "Selon les résultats du diagnostic, nous pouvons effectuer des tests supplémentaires pour identifier précisément la source du problème." }
+        },
+        features: { mobile: "Service Mobile", mobileDesc: "On se déplace chez vous", fast: "Rapide", fastDesc: "Diagnostic en 30 minutes", honest: "Honnête", honestDesc: "Conseils transparents" },
+        contact: {
+          title: "Contactez-nous",
+          subtitle: "Besoin d'un diagnostic? Remplissez le formulaire et nous vous contacterons rapidement.",
+          name: "Nom complet", email: "Courriel", phone: "Téléphone", message: "Message",
+          messagePlaceholder: "Décrivez votre problème ou votre demande...",
+          submit: "Envoyer", sending: "Envoi en cours...", success: "Message envoyé avec succès!"
+        },
+        footer: { tagline: "Service de diagnostic automobile mobile professionnel.", rights: "Tous droits réservés." }
+      },
+      en: {
+        nav: { home: "Home", services: "Services", contact: "Contact" },
+        hero: {
+          tagline: "Mobile Diagnostics",
+          title: "Your Mechanic",
+          titleHighlight: "Comes to You",
+          subtitle: "Mobile automotive diagnostic service. We come to you to scan, test, and advise on your vehicle's condition.",
+          cta: "Contact Us",
+          ctaSecondary: "Our Services"
+        },
+        services: {
+          title: "Our Services",
+          subtitle: "Complete solutions to diagnose and maintain your vehicle",
+          diagnostic: { title: "OBDII Diagnostic", description: "Complete scan of your vehicle with professional equipment. Error code reading, real-time data, and detailed report on your car's condition.", price: "$109.95 + taxes (includes travel and diagnostic)" },
+          battery: { title: "Battery Service", description: "Complete battery testing, emergency jump-start service, and charging. We also check the alternator and charging system.", price: "$89.95/hour for additional work" },
+          advice: { title: "Expert Advice", description: "After each diagnostic, we provide professional advice on necessary repairs. Sometimes, an additional test is recommended to confirm the issue." },
+          additional: { title: "Additional Tests", description: "Based on diagnostic results, we can perform additional tests to precisely identify the source of the problem." }
+        },
+        features: { mobile: "Mobile Service", mobileDesc: "We come to you", fast: "Fast", fastDesc: "30-minute diagnostic", honest: "Honest", honestDesc: "Transparent advice" },
+        contact: {
+          title: "Contact Us",
+          subtitle: "Need a diagnostic? Fill out the form and we'll get back to you quickly.",
+          name: "Full Name", email: "Email", phone: "Phone", message: "Message",
+          messagePlaceholder: "Describe your issue or request...",
+          submit: "Send", sending: "Sending...", success: "Message sent successfully!"
+        },
+        footer: { tagline: "Professional mobile automotive diagnostic service.", rights: "All rights reserved." }
+      }
+    };
+
+    let currentLang = 'fr';
+
+    // Get nested translation value
+    function getTranslation(key, lang) {
+      const keys = key.split('.');
+      let value = translations[lang];
+      for (const k of keys) {
+        value = value?.[k];
+      }
+      return value || key;
+    }
+
+    // Update all translations on page
+    function updateTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = getTranslation(key, currentLang);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = getTranslation(key, currentLang);
+      });
+
+      document.documentElement.lang = currentLang;
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      langToggle.textContent = currentLang === 'fr' ? 'EN' : 'FR';
+      updateTranslations();
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // Set current year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
